@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NoNameServer</title>
+
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-paper: #f8f7f3;
+      --grid-line: #bce0eb;
+      --ink-black: #181818;
+      --accent-blue: #0055ff;
+      --status-green: #009944;
+      --status-red: #d92626;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 40px 20px;
+      min-height: 100vh;
+      color: var(--ink-black);
+      font-family: 'VT323', monospace;
+      font-size: 20px;
+      
+      /* พื้นหลังกระดาษกราฟตารางสีฟ้าอ่อน*/
+      background-color: var(--bg-paper);
+      background-image: 
+        radial-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 0),
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 4px 4px, 36px 36px, 36px 36px;
+      background-position: 0 0, -1px -1px, -1px -1px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    /* ส่วนหัวสไตล์ภาพที่ 2 */
+    .header-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 45px;
+      padding-bottom: 15px;
+      border-bottom: 2px dashed var(--ink-black);
+    }
+
+    .tagline {
+      font-family: 'Silkscreen', monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      max-width: 340px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .title-group {
+      text-align: right;
+    }
+
+    .title-sub {
+      font-family: 'Arial Narrow', 'Helvetica', sans-serif;
+      font-size: 28px;
+      letter-spacing: -1px;
+      margin: 0;
+      line-height: 1;
+    }
+
+    .title-main {
+      font-family: 'Arial Narrow', 'Helvetica', sans-serif;
+      font-weight: 900;
+      font-style: italic;
+      font-size: 44px;
+      letter-spacing: -2px;
+      margin: 0;
+      line-height: 0.95;
+    }
+
+    /* การ์ดแต่ละส่วน Retro Window */
+    .card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px solid var(--ink-black);
+      box-shadow: 5px 5px 0px var(--ink-black);
+      padding: 22px 26px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      transition: transform 0.1s ease;
+    }
+
+    .card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 7px 7px 0px var(--ink-black);
+    }
+
+    .card-info h2 {
+      font-family: 'Silkscreen', monospace;
+      font-size: 17px;
+      margin: 0 0 8px 0;
+      text-transform: uppercase;
+    }
+
+    .card-info p {
+      margin: 0 0 10px 0;
+      color: #444;
+      font-size: 21px;
+    }
+
+    .status-text {
+      font-family: 'Silkscreen', monospace;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .status-ok { color: var(--status-green); }
+    .status-err { color: var(--status-red); }
+    .status-wait { color: #666; }
+
+    /* ปุ่มกด */
+    .btn {
+      font-family: 'Silkscreen', monospace;
+      font-size: 13px;
+      background: #ffffff;
+      color: var(--ink-black);
+      border: 2px solid var(--ink-black);
+      box-shadow: 3px 3px 0px var(--ink-black);
+      padding: 12px 18px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      text-transform: uppercase;
+      transition: all 0.1s;
+    }
+
+    .btn:hover {
+      background: #e6f4f8;
+    }
+
+    .btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 0px 0px 0px var(--ink-black);
+    }
+
+    .btn-dark {
+      background: var(--ink-black);
+      color: #ffffff;
+    }
+
+    .btn-dark:hover {
+      background: #333333;
+    }
+
+    @media (max-width: 600px) {
+      .card { flex-direction: column; align-items: flex-start; }
+      .title-group { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Header -->
+    <div class="header-box">
+      <div class="tagline">
+        A DIGITIZED SYSTEM MONITOR FOR LOCAL SERVER AND DATABASE.
+      </div>
+      <div class="title-group">
+        <p class="title-sub">welcome to my</p>
+        <h1 class="title-main">Server ★</h1>
+      </div>
+    </div>
+
+    <!-- Card 1: Node.js Server -->
+    <div class="card">
+      <div class="card-info">
+        <h2>01. NODE.JS SERVER</h2>
+        <p>Check if Backend API is online and responding to requests.</p>
+        <div id="server-status" class="status-text status-wait">STATUS: CHECKING...</div>
+      </div>
+      <button class="btn" onclick="checkServer()">TEST SERVER</button>
+    </div>
+
+    <!-- Card 2: PostgreSQL Database -->
+    <div class="card">
+      <div class="card-info">
+        <h2>02. POSTGRESQL DATABASE</h2>
+        <p>Verify connection between Node.js and Docker database via .env</p>
+        <div id="db-status" class="status-text status-wait">STATUS: CHECKING...</div>
+      </div>
+      <button class="btn" onclick="checkDB()">TEST DATABASE</button>
+    </div>
+
+    <!-- Card 3: pgAdmin -->
+ <div class="card">
+      <div class="card-info">
+        <h2>03. TABLE MANAGER (PGADMIN)</h2>
+        <p>Open pgAdmin interface (Port 5051) to create tables and inspect data.</p>
+        <div class="status-text" id="pgadmin-host" style="color: #0055ff;">PORT: 5051</div>
+      </div>
+      <button class="btn btn-dark" onclick="window.open('http://' + window.location.hostname + ':5051', '_blank')">
+        OPEN PGADMIN ↗
+      </button>
+    </div>
+
+  <script>
+    async function checkServer() {
+      const el = document.getElementById('server-status');
+      el.className = 'status-text status-wait';
+      el.innerText = 'STATUS: PINGING SERVER...';
+      try {
+        const res = await fetch('/api/health');
+        if (!res.ok) throw new Error('API Error');
+        const data = await res.json();
+        el.className = 'status-text status-ok';
+        el.innerText = 'STATUS: ' + data.message.toUpperCase();
+      } catch (err) {
+        el.className = 'status-text status-err';
+        el.innerText = 'STATUS: CONNECTION FAILED (CHECK /API/HEALTH)';
+      }
+    }
+
+    async function checkDB() {
+      const el = document.getElementById('db-status');
+      el.className = 'status-text status-wait';
+      el.innerText = 'STATUS: CONNECTING TO POSTGRES...';
+      try {
+        const res = await fetch('/api/test-db');
+        const data = await res.json();
+        if (data.status === 'Success') {
+          el.className = 'status-text status-ok';
+          el.innerText = 'STATUS: CONNECTED TO POSTGRESQL VIA .ENV!';
+        } else {
+          throw new Error(data.error);
+        }
+      } catch (err) {
+        el.className = 'status-text status-err';
+        el.innerText = 'STATUS: DATABASE CONNECTION FAILED';
+      }
+    }
+
+    // เช็กอัตโนมัติทันทีที่เปิดหน้าเว็บ
+    window.onload = () => {
+      checkServer();
+      checkDB();
+    };
+  </script>
+
+</body>
+</html>
